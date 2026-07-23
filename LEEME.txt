@@ -1,0 +1,55 @@
+FORJA OS — INSTALACIÓN COMO APP
+================================
+
+QUÉ SUBIR A NETLIFY
+-------------------
+Sube los 9 archivos JUNTOS, en la misma carpeta (arrastra la carpeta
+completa a Netlify Drop):
+
+  index.html              <- tu app, ya parcheada
+  manifest.json
+  sw.js
+  icon-192.png
+  icon-512.png
+  icon-192-maskable.png
+  icon-512-maskable.png
+  apple-touch-icon.png
+  favicon-32.png
+
+Ya NO necesitas logo-homa.jpg.
+
+
+INSTALAR EN EL CELULAR
+----------------------
+iPhone (Safari — tiene que ser Safari, no Chrome):
+  1. Abre el link de Netlify
+  2. Botón Compartir (cuadrito con flecha)
+  3. "Añadir a pantalla de inicio"
+
+Android (Chrome):
+  1. Abre el link de Netlify
+  2. Menú de 3 puntos
+  3. "Instalar aplicación" / "Añadir a pantalla de inicio"
+
+Después de instalarlo, ábrelo UNA VEZ con internet.
+Ahí el Service Worker guarda todo. Desde entonces funciona
+aunque no haya señal y aunque Netlify se caiga.
+
+
+IMPORTANTE SOBRE TUS DATOS
+--------------------------
+- Tu progreso se guarda en localStorage con la clave "forja-os-v13".
+- Está atado al DOMINIO (tu-sitio.netlify.app), no al ícono.
+  Si cambias de URL, los datos NO se transfieren solos.
+- Usa siempre el mismo link de Netlify.
+- Si ya tenías FORJA en la pantalla de inicio: bórralo y vuelve a
+  instalarlo tras subir estos archivos. Los datos NO se borran al
+  quitar el ícono (mismo dominio = mismos datos).
+- Aun así: exporta tu respaldo antes de tocar nada.
+
+
+SI ACTUALIZAS LA APP MÁS ADELANTE
+---------------------------------
+Cuando subas un index.html nuevo, sube también sw.js con el número
+de versión cambiado (línea: const CACHE = 'forja-os-v1';  ->  'v2').
+Eso obliga al celular a descartar el caché viejo.
